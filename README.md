@@ -41,6 +41,9 @@ Weatherly keeps those concerns explicit. API payloads are parsed in the data lay
 - Unit, provider, persistence, repository, and widget tests without live API calls
 
 ## Screenshots
+<img width="607" height="1316" alt="image" src="https://github.com/user-attachments/assets/875d605d-422b-4807-8508-289c16e34c8a" />
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/d0af600a-5c82-424b-aaa1-847fd70a1bfd" />
+
 
 | Compact | Wide |
 | --- | --- |
