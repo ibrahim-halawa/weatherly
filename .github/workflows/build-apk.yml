@@ -1,6 +1,9 @@
 name: Build APK
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -16,7 +19,6 @@ jobs:
           channel: stable
       - run: flutter pub get
       - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: weatherly-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+      - run: gh release create v1.0.1 build/app/outputs/flutter-apk/app-release.apk --repo ${{ github.repository }} --title "Weatherly v1.0.1" --notes "Signed release APK"
+        env:
+          GH_TOKEN: ${{ github.token }}
