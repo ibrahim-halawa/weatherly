@@ -27,8 +27,12 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
-
-    // Release signing is configured outside source control when publishing.
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+    
 }
 
 kotlin {
