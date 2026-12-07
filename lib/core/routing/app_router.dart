@@ -1,3 +1,5 @@
+import '../../features/onboarding/onboarding_page.dart';
+import '../../features/onboarding/onboarding_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,7 +12,18 @@ import 'city_route.dart';
 
 final routerProvider = Provider<GoRouter>(
   (ref) => GoRouter(
+    redirect: (context, state) {
+      final isOnboarded = ref.read(userNameProvider) != null;
+      final isOnboarding = state.matchedLocation == '/onboarding';
+      if (!isOnboarded && !isOnboarding) return '/onboarding';
+      if (isOnboarded && isOnboarding) return '/';
+      return null;
+    },
     routes: [
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingPage(),
+      ),
       GoRoute(path: '/', builder: (context, state) => const HomePage()),
       GoRoute(path: '/search', builder: (context, state) => const SearchPage()),
       GoRoute(
