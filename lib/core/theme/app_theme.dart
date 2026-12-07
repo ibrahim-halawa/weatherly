@@ -27,6 +27,8 @@ abstract final class AppTheme {
         surface: AppColors.card,
         onSurface: AppColors.ink,
         outline: AppColors.hairline,
+        inverseSurface: AppColors.atmosphere,
+        onInverseSurface: Colors.white,
       ),
       scaffoldBackgroundColor: AppColors.canvas,
       visualDensity: VisualDensity.standard,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/weather_data.dart';
 import '../utils/weather_code_mapper.dart';
 import 'weather_summary_card.dart';
@@ -116,7 +115,7 @@ class _MetricTile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(icon, color: AppColors.actionBlue),
+            Icon(icon, color: Theme.of(context).colorScheme.primary),
             SizedBox(width: compact ? 0 : 10, height: compact ? 8 : 0),
             Flexible(
               child: Column(
@@ -195,7 +194,7 @@ class _HourlyForecastCard extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(height: 10),
-                          Icon(condition.icon, color: AppColors.actionBlue),
+                          Icon(condition.icon, color: Theme.of(context).colorScheme.primary),
                           const SizedBox(height: 10),
                           Text(
                             '${item.temperatureC.round()}°',
@@ -264,7 +263,7 @@ class _DailyRow extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
-            Icon(condition.icon, color: AppColors.actionBlue, size: 22),
+            Icon(condition.icon, color: Theme.of(context).colorScheme.primary, size: 22),
             const SizedBox(width: 20),
             SizedBox(
               width: 82,

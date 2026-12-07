@@ -22,7 +22,7 @@ class OpenMeteoWeatherRepository implements WeatherRepository {
       final results = (json['results'] as List?) ?? const [];
       return results
           .cast<Map>()
-          .map((item) => CityModel.fromOpenMeteo(item.cast<String, Object?>()))
+          .map((item) => CityModel.fromJson(item.cast<String, Object?>()))
           .map((model) => model.toEntity())
           .toList(growable: false);
     } on DioException catch (error) {
@@ -47,7 +47,7 @@ class OpenMeteoWeatherRepository implements WeatherRepository {
         latitude: city.latitude,
         longitude: city.longitude,
       );
-      return WeatherDataModel.fromOpenMeteo(json).toEntity(city);
+      return WeatherDataModel.fromJson(json).toEntity(city);
     } on DioException catch (error) {
       throw WeatherException(_messageFor(error), cause: error);
     } on FormatException catch (error) {
@@ -71,6 +71,8 @@ String _messageFor(DioException error) {
     DioExceptionType.receiveTimeout =>
       'The weather service took too long to respond.',
     DioExceptionType.connectionError => 'Check your connection and try again.',
+    DioExceptionType.badResponse =>
+      'Server error (${error.response?.statusCode}). Try again later.',
     _ => 'We could not load the weather right now.',
   };
 }

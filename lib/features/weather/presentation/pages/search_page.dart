@@ -113,9 +113,8 @@ class _SearchResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: ListView.separated(
+      child: ListView.builder(
         itemCount: cities.length,
-        separatorBuilder: (_, _) => const Divider(height: 1, indent: 64),
         itemBuilder: (context, index) {
           final city = cities[index];
           return ListTile(

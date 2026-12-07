@@ -28,6 +28,7 @@ Weatherly keeps those concerns explicit. API payloads are parsed in the data lay
 
 ## Features
 
+- Onboarding form with name validation, protected by a `go_router` redirect
 - Current temperature, apparent temperature, humidity, wind, and condition
 - The next 24 hourly readings and a seven-day forecast
 - Debounced city search with region and country context
@@ -109,8 +110,9 @@ The repository boundary makes HTTP behavior replaceable in tests. Pages never pa
 
 `flutter_riverpod` manages selected-city state, forecast requests, debounced search, and persisted favorites. Forecast and search providers are `autoDispose`, keeping transient results scoped to the active screen.
 
-`go_router` provides four routes:
+`go_router` provides five routes:
 
+- `/onboarding` — first-launch name form
 - `/` — current selected city
 - `/search` — city search
 - `/favorites` — saved cities

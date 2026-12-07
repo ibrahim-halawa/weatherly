@@ -21,7 +21,7 @@ class CityModel {
   final String? region;
   final String? timezone;
 
-  factory CityModel.fromOpenMeteo(Map<String, Object?> json) {
+  factory CityModel.fromJson(Map<String, Object?> json) {
     final latitude = (json['latitude']! as num).toDouble();
     final longitude = (json['longitude']! as num).toDouble();
     return CityModel(

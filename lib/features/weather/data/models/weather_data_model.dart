@@ -14,7 +14,7 @@ class WeatherDataModel {
   final List<DailyForecast> daily;
   final String timezone;
 
-  factory WeatherDataModel.fromOpenMeteo(Map<String, Object?> json) {
+  factory WeatherDataModel.fromJson(Map<String, Object?> json) {
     final currentJson = _map(json, 'current');
     final hourlyJson = _map(json, 'hourly');
     final dailyJson = _map(json, 'daily');
