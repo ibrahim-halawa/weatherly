@@ -39,7 +39,11 @@ class WeatherSummaryCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface),
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onInverseSurface,
+                              ),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -47,7 +51,12 @@ class WeatherSummaryCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface.withValues(alpha: 0.8)),
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onInverseSurface
+                                    .withValues(alpha: 0.8),
+                              ),
                         ),
                       ],
                     ),
@@ -61,7 +70,11 @@ class WeatherSummaryCard extends StatelessWidget {
                 runSpacing: 12,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Icon(condition.icon, color: Theme.of(context).colorScheme.onInverseSurface, size: 56),
+                  Icon(
+                    condition.icon,
+                    color: Theme.of(context).colorScheme.onInverseSurface,
+                    size: 56,
+                  ),
                   Text(
                     '${data.current.temperatureC.round()}°',
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
@@ -76,15 +89,18 @@ class WeatherSummaryCard extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 condition.label,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onInverseSurface,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
                 'Feels like ${data.current.apparentTemperatureC.round()}°'
                 '${today == null ? '' : '  •  H ${today.maximumC.round()}°  L ${today.minimumC.round()}°'}',
-                style: Theme.of(context).textTheme.bodyLarge
-                    ?.copyWith(color: Theme.of(context).colorScheme.onInverseSurface.withValues(alpha: 0.8)),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onInverseSurface
+                      .withValues(alpha: 0.8),
+                ),
               ),
             ],
           ),

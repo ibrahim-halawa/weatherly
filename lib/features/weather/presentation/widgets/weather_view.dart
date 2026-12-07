@@ -194,7 +194,10 @@ class _HourlyForecastCard extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(height: 10),
-                          Icon(condition.icon, color: Theme.of(context).colorScheme.primary),
+                          Icon(
+                            condition.icon,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                           const SizedBox(height: 10),
                           Text(
                             '${item.temperatureC.round()}°',
@@ -263,7 +266,11 @@ class _DailyRow extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
-            Icon(condition.icon, color: Theme.of(context).colorScheme.primary, size: 22),
+            Icon(
+              condition.icon,
+              color: Theme.of(context).colorScheme.primary,
+              size: 22,
+            ),
             const SizedBox(width: 20),
             SizedBox(
               width: 82,

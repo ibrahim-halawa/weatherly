@@ -20,7 +20,10 @@ class FavoriteButton extends ConsumerWidget {
           : () => ref.read(favoritesProvider.notifier).toggle(city),
       tooltip: isFavorite ? 'Remove from favorites' : 'Add to favorites',
       color: onDark ? Theme.of(context).colorScheme.onInverseSurface : null,
-      disabledColor: onDark ? Theme.of(context).colorScheme.onInverseSurface.withValues(alpha: 0.5) : null,
+      disabledColor: onDark
+          ? Theme.of(context).colorScheme.onInverseSurface
+                .withValues(alpha: 0.5)
+          : null,
       icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_outline),
     );
   }
